@@ -17,6 +17,13 @@ import {
 } from '@/pages'
 import styled from 'styled-components'
 
+import { createClient } from '@/lib/supabase'
+import { useAppStatus } from '@/hooks/useAppStatus'
+import { MaintenanceScreen } from '@/components/MaintenanceScreen'
+
+const supabase = createClient()
+const { enabled, loading } = useAppStatus('nautic-academy', supabase)
+
 const LoadingContainer = styled.div<{ $theme: any }>`
   min-height: 100vh;
   display: flex;
@@ -71,7 +78,13 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <AuthProvider>
       <ThemeLanguageProvider>
-        <App />
+        {loading ? (
+          <div>Cargando estado...</div>
+        ) : !enabled ? (
+          <MaintenanceScreen slug="nautic-academy" />
+        ) : (
+          <App />
+        )}
       </ThemeLanguageProvider>
     </AuthProvider>
   </React.StrictMode>
