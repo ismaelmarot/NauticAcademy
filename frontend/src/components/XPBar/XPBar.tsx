@@ -1,6 +1,6 @@
-import React from 'react';
-import styled from 'styled-components';
-import { useThemeLanguage } from '@/context/ThemeLanguageContext';
+import React from 'react'
+import styled from 'styled-components'
+import { useThemeLanguage } from '@/context/ThemeLanguageContext'
 
 const Container = styled.div<{ $theme: any }>`
   display: flex;
@@ -9,13 +9,13 @@ const Container = styled.div<{ $theme: any }>`
   padding: 8px 16px;
   background: ${({ $theme }) => $theme.colors.surface};
   border-radius: 35px;
-`;
+`
 
 const XPInfo = styled.div<{ $theme: any }>`
   color: ${({ $theme }) => $theme.colors.text};
   font-size: 14px;
   font-weight: 600;
-`;
+`
 
 const XPBarContainer = styled.div<{ $theme: any }>`
   flex: 1;
@@ -23,7 +23,7 @@ const XPBarContainer = styled.div<{ $theme: any }>`
   background: ${({ $theme }) => $theme.colors.border};
   border-radius: 4px;
   overflow: hidden;
-`;
+`
 
 const XPBarFill = styled.div<{ $progress: number; $theme: any }>`
   height: 100%;
@@ -31,7 +31,7 @@ const XPBarFill = styled.div<{ $progress: number; $theme: any }>`
   background: linear-gradient(90deg, ${({ $theme }) => $theme.colors.primary}, ${({ $theme }) => $theme.colors.secondary});
   border-radius: 4px;
   transition: width 0.3s ease;
-`;
+`
 
 interface XPBarProps {
   xp: number;
@@ -53,7 +53,7 @@ const XPBar: React.FC<XPBarProps> = ({ xp, level }) => {
       </XPBarContainer>
       <XPInfo $theme={theme}>{xp} {t('xp')}</XPInfo>
     </Container>
-  );
-};
+  )
+}
 
-export default XPBar;
+export default XPBar
